@@ -1,0 +1,16 @@
+// app/build.gradle -> inside defaultConfig:
+versionCode Integer.parseInt(System.getenv("APP_VERSION_CODE") ?: "1")   // NOT "versionCode (x).toInteger()" - Groovy parses that as a method call and fails with "Value is null"
+
+// app/build.gradle -> inside android { } before buildTypes:
+signingConfigs {
+    release {
+        if (System.getenv("APP_KEYSTORE_PATH")) {
+            storeFile file(System.getenv("APP_KEYSTORE_PATH"))
+            storeType "pkcs12"
+            storePassword System.getenv("APP_KEYSTORE_PASSWORD")
+            keyAlias System.getenv("APP_KEY_ALIAS")
+            keyPassword System.getenv("APP_KEYSTORE_PASSWORD")
+        }
+    }
+}
+// buildTypes.release: add   if (System.getenv("APP_KEYSTORE_PATH")) { signingConfig signingConfigs.release }

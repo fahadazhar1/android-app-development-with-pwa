@@ -1,0 +1,35 @@
+{
+  "appId": "com.example.myapp",
+  "appName": "MyApp",
+  "webDir": "www",
+  "backgroundColor": "#0A0A0B",
+  "server": {
+    "url": "https://example.com",
+    "cleartext": false,
+    "allowNavigation": [
+      "example.com",
+      "*.example.com"
+    ],
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0A0A0B",
+    "adjustMarginsForEdgeToEdge": "force",
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0A0A0B",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0A0A0B",
+      "overlaysWebView": false
+    }
+  }
+}
